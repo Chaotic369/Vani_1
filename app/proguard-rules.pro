@@ -1,37 +1,24 @@
-# kotlinx.serialization
--keepattributes *Annotation*, InnerClasses
--dontnote kotlinx.serialization.AnnotationsKt
--keepclassmembers class kotlinx.serialization.json.** { *** Companion; }
--keepclasseswithmembers class kotlinx.serialization.json.** { kotlinx.serialization.KSerializer serializer(...); }
--keep,includedescriptorclasses class com.example.voiceassistant.**$$serializer { *; }
--keepclassmembers class com.example.voiceassistant.** {
-    *** Companion;
-}
--keepclasseswithmembers class com.example.voiceassistant.** {
-    kotlinx.serialization.KSerializer serializer(...);
-}
-
-# OkHttp
--dontwarn okhttp3.**
--dontwarn okio.**
-
-# Vosk / JNA
--keep class com.sun.jna.** { *; }
--keep class org.vosk.** { *; }
--dontwarn java.awt.*
-
-# sherpa-onnx
--keep class com.k2fsa.sherpa.onnx.** { *; }
-
-# ML Kit
--keep class com.google.mlkit.** { *; }
--dontwarn com.google.mlkit.**
-
-# Shizuku
--keep class rikka.shizuku.** { *; }
--keep class moe.shizuku.** { *; }
--dontwarn rikka.shizuku.**
-
-# Room
+-keepattributes *Annotation*
+-keepattributes Signature
+-keepattributes InnerClasses
+-keepattributes EnclosingMethod
+# Keep Room entities and databases
 -keep class * extends androidx.room.RoomDatabase
--dontwarn androidx.room.paging.**
+-keep @androidx.room.Entity class *
+-dontwarn androidx.room.
+# Keep Gson models and config models
+-keep class com.example.voiceassistant.ai. { *; }
+-keep class com.example.voiceassistant.config.** { *; }
+-keep class com.example.voiceassistant.macro.** { *; }
+-keep class com.example.voiceassistant.chat.** { *; }
+# Keep Accessibility & Recognition services
+-keep public class * extends android.accessibilityservice.AccessibilityService
+-keep public class * extends android.speech.RecognitionService
+# Shizuku & ML Kit
+-dontwarn rikka.shizuku.
+-keep class rikka.shizuku. { *; }
+-dontwarn com.google.mlkit.**
+-keep class com.google.mlkit. { *; }
+# OkHttp
+-dontwarn okhttp3.
+-dontwarn okio.

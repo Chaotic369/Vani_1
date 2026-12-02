@@ -1,111 +1,91 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools">
-
-    <uses-permission android:name="android.permission.RECORD_AUDIO" />
-    <uses-permission android:name="android.permission.READ_CONTACTS" />
-    <uses-permission android:name="android.permission.CALL_PHONE" />
-    <uses-permission android:name="android.permission.SEND_SMS" />
-    <uses-permission android:name="android.permission.READ_SMS" />
-    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
-    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"
-        tools:ignore="QueryAllPackagesPermission" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
-    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-    <uses-permission android:name="android.permission.WAKE_LOCK" />
-    <uses-permission android:name="android.permission.INTERNET" />
-    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-    <uses-permission android:name="android.permission.VIBRATE" />
-    <uses-permission android:name="android.permission.CAMERA" />
-    <uses-permission android:name="android.permission.FLASHLIGHT" />
-    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
-
-    <uses-feature android:name="android.hardware.microphone" android:required="true" />
-
-    <application
-        android:name=".App"
-        android:allowBackup="false"
-        android:icon="@drawable/ic_mic"
-        android:label="@string/app_name"
-        android:supportsRtl="true"
-        android:extractNativeLibs="true"
-        android:theme="@style/Theme.VoiceAssistant">
-
-        <activity
-            android:name=".MainActivity"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-            <intent-filter>
-                <action android:name="android.intent.action.ASSIST" />
-                <category android:name="android.intent.category.DEFAULT" />
-            </intent-filter>
-        </activity>
-
-        <activity
-            android:name=".SetupActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".chat.ChatConsoleActivity"
-            android:exported="true"
-            android:label="@string/chat_console"
-            android:windowSoftInputMode="adjustResize" />
-
-        <service
-            android:name=".service.VoiceAssistantService"
-            android:exported="false"
-            android:foregroundServiceType="microphone" />
-
-        <service
-            android:name=".service.AutomationAccessibilityService"
-            android:exported="true"
-            android:label="@string/accessibility_service_label"
-            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
-            <intent-filter>
-                <action android:name="android.accessibilityservice.AccessibilityService" />
-            </intent-filter>
-            <meta-data
-                android:name="android.accessibilityservice"
-                android:resource="@xml/accessibility_service_config" />
-        </service>
-
-        <service
-            android:name=".service.ChatOverlayService"
-            android:exported="false"
-            android:foregroundServiceType="specialUse">
-            <property
-                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
-                android:value="Floating chat overlay for voice assistant" />
-        </service>
-
-        <service
-            android:name=".service.AssistantRecognitionService"
-            android:exported="true"
-            android:label="@string/recognition_service_label"
-            android:permission="android.permission.BIND_RECOGNITION_SERVICE"
-            tools:ignore="ExportedService">
-            <intent-filter>
-                <action android:name="android.speech.RecognitionService" />
-                <category android:name="android.intent.category.DEFAULT" />
-            </intent-filter>
-            <meta-data
-                android:name="android.speech"
-                android:resource="@xml/recognition_service" />
-        </service>
-
-        <provider
-            android:name="rikka.shizuku.ShizukuProvider"
-            android:authorities="${applicationId}.shizuku"
-            android:enabled="true"
-            android:exported="true"
-            android:multiprocess="false"
-            android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
-    </application>
-
+<manifest xmlns:android="[http://schemas.android.com/apk/res/android](http://schemas.android.com/apk/res/android)"
+xmlns:tools="[http://schemas.android.com/tools](http://schemas.android.com/tools)">
+<uses-permission android:name="android.permission.INTERNET" />
+<uses-permission android:name="android.permission.RECORD_AUDIO" />
+<uses-permission android:name="android.permission.READ_CONTACTS" />
+<uses-permission android:name="android.permission.CALL_PHONE" />
+<uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+<uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"
+tools:ignore="QueryAllPackagesPermission" />
+<uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+<uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+<uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+<uses-permission android:name="android.permission.WAKE_LOCK" />
+<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+<uses-feature
+android:name="android.hardware.microphone"
+android:required="false" />
+<uses-feature
+android:name="android.hardware.telephony"
+android:required="false" />
+<application
+android:name=".App"
+android:allowBackup="true"
+android:icon="@mipmap/ic_launcher"
+android:label="@string/app_name"
+android:roundIcon="@mipmap/ic_launcher_round"
+android:supportsRtl="true"
+android:theme="@style/Theme.VoiceAssistant"
+tools:targetApi="35">
+<activity
+android:name=".MainActivity"
+android:exported="true"
+android:theme="@style/Theme.VoiceAssistant">
+<intent-filter>
+<action android:name="android.intent.action.MAIN" />
+<category android:name="android.intent.category.LAUNCHER" />
+</intent-filter>
+</activity>
+<activity
+android:name=".SetupActivity"
+android:exported="false"
+android:theme="@style/Theme.VoiceAssistant" />
+<activity
+android:name=".chat.ChatConsoleActivity"
+android:exported="true"
+android:windowSoftInputMode="adjustResize"
+android:theme="@style/Theme.VoiceAssistant" />
+<service
+android:name=".service.VoiceAssistantService"
+android:enabled="true"
+android:exported="false"
+android:foregroundServiceType="microphone" />
+<service
+android:name=".service.ChatOverlayService"
+android:enabled="true"
+android:exported="false"
+android:foregroundServiceType="specialUse" />
+<service
+android:name=".service.AutomationAccessibilityService"
+android:enabled="true"
+android:exported="true"
+android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+<intent-filter>
+<action android:name="android.accessibilityservice.AccessibilityService" />
+</intent-filter>
+<meta-data
+android:name="android.accessibilityservice"
+android:resource="@xml/accessibility_service_config" />
+</service>
+<service
+android:name=".service.AssistantRecognitionService"
+android:enabled="true"
+android:exported="true"
+android:permission="android.permission.BIND_RECOGNITION_SERVICE">
+<intent-filter>
+<action android:name="android.speech.RecognitionService" />
+</intent-filter>
+<meta-data
+android:name="android.speech.recognition"
+android:resource="@xml/recognition_service" />
+</service>
+<provider
+android:name="rikka.shizuku.ShizukuProvider"
+android:authorities="${applicationId}.shizuku"
+android:enabled="true"
+android:exported="true"
+android:multiprocess="false"
+android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
+</application>
 </manifest>
