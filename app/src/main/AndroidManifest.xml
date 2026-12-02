@@ -1,255 +1,91 @@
-ROLE: multi-file/project code-editing PLANNER, STEP 1 of 2. Do NOT write code or patches.
-
-Below is a MULTI-FILE PROJECT INDEX of files split into chunks organized per file.
-Chunk IDs have unique prefixes per file (e.g., F1_C01, F2_C04, etc.).
-
-TASK: From the INSTRUCTIONS, pick the chunks I must send in STEP 2 to write correct patches across files.
-- Include every chunk to change across any project file.
-- Include chunks it depends on or that depend on it (definitions, calls, cross-file imports/exports, markup/CSS/JS bindings).
-- Reply with the chunk IDs irrespective of which file they belong to.
-
-REPLY ONLY IN THIS FORMAT, NO EXPLANATION:
-NEEDED: F1_C02, F1_C08, F2_C03, F3_C15
-EDIT: F1_C08, F2_C03
-
-=== MULTI-PROJECT FILE INDEX (79 files, 82 chunks, 166 KB total) ===
-
---- FILE [F1]: docs/ARCHITECTURE.md (1 chunks, 2.2K) ---
-F1_C01 | html | # System Architecture | L1-24 | 2.2K
-
---- FILE [F2]: app/src/main/java/com/example/voiceassistant/chat/ui/MessageList.kt (1 chunks, 1.2K) ---
-F2_C01 | html | package com.example.voiceassistant.chat… | L1-40 | 1.2K
-
---- FILE [F3]: README.md (1 chunks, 2.9K) ---
-F3_C01 | html | # Vani — Hybrid Edge/Cloud Android Voic… | L1-24 | 2.9K
-
---- FILE [F4]: settings.gradle.kts (1 chunks, 272B) ---
-F4_C01 | html | pluginManagement { | L1-17 | 272B
-
---- FILE [F5]: gradle.properties (1 chunks, 148B) ---
-F5_C01 | html | org.gradle.jvmargs=-Xmx2048m -Dfile.enc… | L1-5 | 148B
-
---- FILE [F6]: app/src/main/AndroidManifest.xml (2 chunks, 3.3K) ---
-F6_C01 | html | <?xml version="1.0" encoding="utf-8"?> … <uses-permission> | L1-11 | 762B | contains: <?xml version="1.0" encoding="utf-8"?>, <manifest>, <uses-permission>…
-F6_C02 | html | <uses-permission> … <application> | L12-92 | 2.6K | contains: <uses-permission>, <uses-permission>, <uses-permission>, <uses-permis…
-
---- FILE [F7]: app/src/main/assets/config/ai_providers.json (1 chunks, 2.1K) ---
-F7_C01 | html | { | L1-62 | 2.1K
-
---- FILE [F8]: app/src/main/assets/config/apps/brave.json (1 chunks, 1.7K) ---
-F8_C01 | html | { | L1-53 | 1.7K
-
---- FILE [F9]: app/src/main/assets/config/apps/camera.json (1 chunks, 1.2K) ---
-F9_C01 | html | { | L1-43 | 1.2K
-
---- FILE [F10]: app/src/main/assets/config/apps/chrome.json (1 chunks, 3.8K) ---
-F10_C01 | html | { | L1-89 | 3.8K
-
---- FILE [F11]: app/src/main/assets/config/apps/custom_chaotin.json (1 chunks, 559B) ---
-F11_C01 | html | { | L1-15 | 559B
-
---- FILE [F12]: app/src/main/assets/config/apps/custom_su_edu.json (1 chunks, 568B) ---
-F12_C01 | html | { | L1-15 | 568B
-
---- FILE [F13]: .github/workflows/build-android.yml (1 chunks, 714B) ---
-F13_C01 | html | name: Build Android APK | L1-32 | 714B
-
---- FILE [F14]: app/src/main/assets/config/apps/custom_sweeney.json (1 chunks, 616B) ---
-F14_C01 | html | { | L1-15 | 616B
-
---- FILE [F15]: app/src/main/assets/config/apps/custom_to_shekher.json (1 chunks, 575B) ---
-F15_C01 | html | { | L1-15 | 575B
-
---- FILE [F16]: app/src/main/assets/config/apps/gmail.json (1 chunks, 2.7K) ---
-F16_C01 | html | { | L1-59 | 2.7K
-
---- FILE [F17]: app/src/main/assets/config/apps/instagram.json (1 chunks, 3.0K) ---
-F17_C01 | html | { | L1-61 | 3.0K
-
---- FILE [F18]: app/src/main/assets/config/apps/phonepe.json (1 chunks, 3.3K) ---
-F18_C01 | html | { | L1-66 | 3.3K
-
---- FILE [F19]: app/src/main/assets/config/apps/system.json (1 chunks, 2.2K) ---
-F19_C01 | html | { | L1-57 | 2.2K
-
---- FILE [F20]: app/src/main/assets/config/apps/telegram.json (1 chunks, 2.2K) ---
-F20_C01 | html | { | L1-42 | 2.2K
-
---- FILE [F21]: app/src/main/assets/config/apps/whatsapp.json (1 chunks, 6.1K) ---
-F21_C01 | html | { | L1-118 | 6.1K
-
---- FILE [F22]: app/src/main/assets/config/apps/youtube.json (1 chunks, 4.6K) ---
-F22_C01 | html | { | L1-92 | 4.6K
-
---- FILE [F23]: app/src/main/assets/config/commands.json (1 chunks, 4.7K) ---
-F23_C01 | html | { | L1-35 | 4.7K
-
---- FILE [F24]: app/src/main/assets/config/global.json (1 chunks, 1.4K) ---
-F24_C01 | html | { | L1-48 | 1.4K
-
---- FILE [F25]: app/src/main/assets/config/macros/sample_book_cab.json (1 chunks, 1.1K) ---
-F25_C01 | html | { | L1-47 | 1.1K
-
---- FILE [F26]: app/src/main/assets/config/overrides.json (1 chunks, 186B) ---
-F26_C01 | html | { | L1-8 | 186B
-
---- FILE [F27]: app/src/main/assets/models/README.md (1 chunks, 757B) ---
-F27_C01 | html | # Speech models | L1-16 | 757B
-
---- FILE [F28]: app/src/main/java/com/example/voiceassistant/ai/AiCallLogger.kt (1 chunks, 1.3K) ---
-F28_C01 | html | package com.example.voiceassistant.ai | L1-42 | 1.3K
-
---- FILE [F29]: app/src/main/java/com/example/voiceassistant/ai/AiClient.kt (1 chunks, 4.3K) ---
-F29_C01 | html | package com.example.voiceassistant.ai | L1-110 | 4.3K
-
---- FILE [F30]: app/src/main/java/com/example/voiceassistant/ai/AiModels.kt (1 chunks, 3.7K) ---
-F30_C01 | html | package com.example.voiceassistant.ai | L1-118 | 3.7K
-
---- FILE [F31]: app/src/main/java/com/example/voiceassistant/ai/AiOrchestrator.kt (2 chunks, 7.8K) ---
-F31_C01 | html | package com.example.voiceassistant.ai (part 1/2) | L1-99 | 3.9K
-F31_C02 | html | package com.example.voiceassistant.ai (part 2/2) | L100-175 | 3.9K | continuation of package com.example.voiceassistant.ai
-
---- FILE [F32]: app/src/main/java/com/example/voiceassistant/ai/CircuitBreaker.kt (1 chunks, 1.6K) ---
-F32_C01 | html | package com.example.voiceassistant.ai | L1-56 | 1.6K
-
---- FILE [F33]: app/src/main/java/com/example/voiceassistant/ai/clients/AnthropicClient.kt (1 chunks, 3.6K) ---
-F33_C01 | html | package com.example.voiceassistant.ai.c… | L1-81 | 3.6K
-
---- FILE [F34]: app/src/main/java/com/example/voiceassistant/ai/clients/GoogleGeminiClient.kt (1 chunks, 3.8K) ---
-F34_C01 | html | package com.example.voiceassistant.ai.c… | L1-87 | 3.8K
-
---- FILE [F35]: app/src/main/java/com/example/voiceassistant/ai/clients/GroqClient.kt (1 chunks, 420B) ---
-F35_C01 | html | package com.example.voiceassistant.ai.c… | L1-15 | 420B
-
---- FILE [F36]: app/src/main/java/com/example/voiceassistant/ai/clients/OpenAiClient.kt (1 chunks, 3.8K) ---
-F36_C01 | html | package com.example.voiceassistant.ai.c… | L1-88 | 3.8K
-
---- FILE [F37]: app/src/main/java/com/example/voiceassistant/ai/clients/SseParser.kt (1 chunks, 581B) ---
-F37_C01 | html | package com.example.voiceassistant.ai.c… | L1-20 | 581B
-
---- FILE [F38]: app/src/main/java/com/example/voiceassistant/ai/clients/XAiClient.kt (1 chunks, 392B) ---
-F38_C01 | html | package com.example.voiceassistant.ai.c… | L1-15 | 392B
-
---- FILE [F39]: app/src/main/java/com/example/voiceassistant/App.kt (1 chunks, 2.7K) ---
-F39_C01 | html | package com.example.voiceassistant | L1-71 | 2.7K
-
---- FILE [F40]: app/src/main/java/com/example/voiceassistant/audio/AudioCaptureThread.kt (1 chunks, 2.8K) ---
-F40_C01 | html | package com.example.voiceassistant.audio | L1-89 | 2.8K
-
---- FILE [F41]: app/src/main/java/com/example/voiceassistant/audio/SileroVad.kt (1 chunks, 1.9K) ---
-F41_C01 | html | package com.example.voiceassistant.audio | L1-62 | 1.9K
-
---- FILE [F42]: app/src/main/java/com/example/voiceassistant/audio/VadEngine.kt (1 chunks, 3.3K) ---
-F42_C01 | html | package com.example.voiceassistant.audio | L1-117 | 3.3K
-
---- FILE [F43]: app/src/main/java/com/example/voiceassistant/automation/ActionDispatcher.kt (1 chunks, 4.4K) ---
-F43_C01 | html | package com.example.voiceassistant.auto… | L1-116 | 4.4K
-
---- FILE [F44]: app/src/main/java/com/example/voiceassistant/automation/GestureHelper.kt (1 chunks, 2.3K) ---
-F44_C01 | html | package com.example.voiceassistant.auto… | L1-74 | 2.3K
-
---- FILE [F45]: app/src/main/java/com/example/voiceassistant/automation/NodeTreeDumper.kt (1 chunks, 2.3K) ---
-F45_C01 | html | package com.example.voiceassistant.auto… | L1-76 | 2.3K
-
---- FILE [F46]: app/src/main/java/com/example/voiceassistant/automation/NumberedOverlay.kt (1 chunks, 2.9K) ---
-F46_C01 | html | package com.example.voiceassistant.auto… | L1-102 | 2.9K
-
---- FILE [F47]: app/src/main/java/com/example/voiceassistant/automation/PopupDismisser.kt (1 chunks, 938B) ---
-F47_C01 | html | package com.example.voiceassistant.auto… | L1-29 | 938B
-
---- FILE [F48]: app/src/main/java/com/example/voiceassistant/automation/SelectorResolver.kt (1 chunks, 4.1K) ---
-F48_C01 | html | package com.example.voiceassistant.auto… | L1-155 | 4.1K
-
---- FILE [F49]: app/src/main/java/com/example/voiceassistant/automation/SelfHealer.kt (1 chunks, 2.3K) ---
-F49_C01 | html | package com.example.voiceassistant.auto… | L1-64 | 2.3K
-
---- FILE [F50]: app/src/main/java/com/example/voiceassistant/automation/WaitConditions.kt (1 chunks, 1.2K) ---
-F50_C01 | html | package com.example.voiceassistant.auto… | L1-43 | 1.2K
-
---- FILE [F51]: app/src/main/java/com/example/voiceassistant/bridge/OcrBridge.kt (1 chunks, 1.8K) ---
-F51_C01 | html | package com.example.voiceassistant.brid… | L1-48 | 1.8K
-
---- FILE [F52]: app/src/main/java/com/example/voiceassistant/bridge/ScreenCapture.kt (1 chunks, 1.4K) ---
-F52_C01 | html | package com.example.voiceassistant.brid… | L1-41 | 1.4K
-
---- FILE [F53]: app/src/main/java/com/example/voiceassistant/bridge/ShizukuBridge.kt (1 chunks, 2.0K) ---
-F53_C01 | html | package com.example.voiceassistant.brid… | L1-65 | 2.0K
-
---- FILE [F54]: app/src/main/java/com/example/voiceassistant/chat/ChatConsoleActivity.kt (1 chunks, 1.2K) ---
-F54_C01 | html | package com.example.voiceassistant.chat | L1-36 | 1.2K
-
---- FILE [F55]: app/src/main/java/com/example/voiceassistant/chat/ChatConsoleViewModel.kt (1 chunks, 4.5K) ---
-F55_C01 | html | package com.example.voiceassistant.chat | L1-135 | 4.5K
-
---- FILE [F56]: app/src/main/java/com/example/voiceassistant/chat/ChatExporter.kt (1 chunks, 917B) ---
-F56_C01 | html | package com.example.voiceassistant.chat | L1-36 | 917B
-
---- FILE [F57]: app/src/main/java/com/example/voiceassistant/chat/ChatModels.kt (1 chunks, 512B) ---
-F57_C01 | html | package com.example.voiceassistant.chat | L1-24 | 512B
-
---- FILE [F58]: app/src/main/java/com/example/voiceassistant/chat/ChatRepository.kt (1 chunks, 2.0K) ---
-F58_C01 | html | package com.example.voiceassistant.chat | L1-89 | 2.0K
-
---- FILE [F59]: app/src/main/java/com/example/voiceassistant/chat/ChatTtsPlayer.kt (1 chunks, 749B) ---
-F59_C01 | html | package com.example.voiceassistant.chat | L1-28 | 749B
-
---- FILE [F60]: app/src/main/java/com/example/voiceassistant/chat/ui/ActionTraceCard.kt (1 chunks, 1.4K) ---
-F60_C01 | html | package com.example.voiceassistant.chat… | L1-40 | 1.4K
-
---- FILE [F61]: app/src/main/java/com/example/voiceassistant/chat/ui/ChatScreen.kt (1 chunks, 2.3K) ---
-F61_C01 | html | package com.example.voiceassistant.chat… | L1-90 | 2.3K
-
---- FILE [F62]: app/src/main/java/com/example/voiceassistant/chat/ui/ComposerBar.kt (1 chunks, 2.4K) ---
-F62_C01 | html | package com.example.voiceassistant.chat… | L1-81 | 2.4K
-
---- FILE [F63]: app/src/main/java/com/example/voiceassistant/chat/ui/ConfirmationCard.kt (1 chunks, 1.9K) ---
-F63_C01 | html | package com.example.voiceassistant.chat… | L1-61 | 1.9K
-
---- FILE [F64]: app/src/main/java/com/example/voiceassistant/chat/ui/MacroPatchPreviewCard.kt (1 chunks, 1.7K) ---
-F64_C01 | html | package com.example.voiceassistant.chat… | L1-60 | 1.7K
-
---- FILE [F65]: app/src/main/java/com/example/voiceassistant/chat/ui/MessageBubble.kt (1 chunks, 1.6K) ---
-F65_C01 | html | package com.example.voiceassistant.chat… | L1-50 | 1.6K
-
---- FILE [F66]: app/src/main/java/com/example/voiceassistant/chat/ui/OverlayChatDrawer.kt (1 chunks, 1.3K) ---
-F66_C01 | html | package com.example.voiceassistant.chat… | L1-46 | 1.3K
-
---- FILE [F67]: app/src/main/java/com/example/voiceassistant/chat/ui/ProviderSelectorPill.kt (1 chunks, 1.2K) ---
-F67_C01 | html | package com.example.voiceassistant.chat… | L1-46 | 1.2K
-
---- FILE [F68]: app/src/main/java/com/example/voiceassistant/chat/ui/theme/Theme.kt (1 chunks, 698B) ---
-F68_C01 | html | package com.example.voiceassistant.chat… | L1-24 | 698B
-
---- FILE [F69]: app/src/main/java/com/example/voiceassistant/chat/ui/ThreadListScreen.kt (1 chunks, 1016B) ---
-F69_C01 | html | package com.example.voiceassistant.chat… | L1-37 | 1016B
-
---- FILE [F70]: app/src/main/java/com/example/voiceassistant/config/AtomicJsonStore.kt (1 chunks, 1.2K) ---
-F70_C01 | html | package com.example.voiceassistant.conf… | L1-42 | 1.2K
-
---- FILE [F71]: app/src/main/java/com/example/voiceassistant/config/ConfigManager.kt (1 chunks, 6.0K) ---
-F71_C01 | html | package com.example.voiceassistant.conf… | L1-153 | 6.0K
-
---- FILE [F72]: app/src/main/java/com/example/voiceassistant/config/ConfigMerger.kt (1 chunks, 641B) ---
-F72_C01 | html | package com.example.voiceassistant.conf… | L1-25 | 641B
-
---- FILE [F73]: app/src/main/java/com/example/voiceassistant/config/ConfigModels.kt (2 chunks, 7.6K) ---
-F73_C01 | html | package com.example.voiceassistant.conf… (part 1/2) | L1-91 | 3.8K
-F73_C02 | html | package com.example.voiceassistant.conf… (part 2/2) | L92-217 | 3.8K | continuation of package com.example.voiceassistant.conf…
-
---- FILE [F74]: app/src/main/java/com/example/voiceassistant/config/ConfigVersioning.kt (1 chunks, 922B) ---
-F74_C01 | html | package com.example.voiceassistant.conf… | L1-30 | 922B
-
---- FILE [F75]: app/src/main/java/com/example/voiceassistant/data/ActionLogDao.kt (1 chunks, 434B) ---
-F75_C01 | html | package com.example.voiceassistant.data | L1-15 | 434B
-
---- FILE [F76]: app/src/main/java/com/example/voiceassistant/data/ActionLogEntity.kt (1 chunks, 384B) ---
-F76_C01 | html | package com.example.voiceassistant.data | L1-16 | 384B
-
---- FILE [F77]: app/src/main/java/com/example/voiceassistant/data/AiLogDao.kt (1 chunks, 361B) ---
-F77_C01 | html | package com.example.voiceassistant.data | L1-13 | 361B
-
---- FILE [F78]: app/src/main/java/com/example/voiceassistant/data/AiLogEntity.kt (1 chunks, 370B) ---
-F78_C01 | html | package com.example.voiceassistant.data | L1-16 | 370B
-
---- FILE [F79]: app/src/main/java/com/example/voiceassistant/data/AppDatabase.kt (1 chunks, 876B) ---
-F79_C01 | html | package com.example.voiceassistant.data | L1-35 | 876B
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+xmlns:tools="http://schemas.android.com/tools">
+<uses-permission android:name="android.permission.INTERNET" />
+<uses-permission android:name="android.permission.RECORD_AUDIO" />
+<uses-permission android:name="android.permission.READ_CONTACTS" />
+<uses-permission android:name="android.permission.CALL_PHONE" />
+<uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+<uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"
+tools:ignore="QueryAllPackagesPermission" />
+<uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+<uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+<uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+<uses-permission android:name="android.permission.WAKE_LOCK" />
+<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+<uses-feature
+android:name="android.hardware.microphone"
+android:required="false" />
+<uses-feature
+android:name="android.hardware.telephony"
+android:required="false" />
+<application
+android:name=".App"
+android:allowBackup="true"
+android:icon="@mipmap/ic_launcher"
+android:label="@string/app_name"
+android:roundIcon="@mipmap/ic_launcher_round"
+android:supportsRtl="true"
+android:theme="@style/Theme.VoiceAssistant"
+tools:targetApi="35">
+<activity
+android:name=".MainActivity"
+android:exported="true"
+android:theme="@style/Theme.VoiceAssistant">
+<intent-filter>
+<action android:name="android.intent.action.MAIN" />
+<category android:name="android.intent.category.LAUNCHER" />
+</intent-filter>
+</activity>
+<activity
+android:name=".SetupActivity"
+android:exported="false"
+android:theme="@style/Theme.VoiceAssistant" />
+<activity
+android:name=".chat.ChatConsoleActivity"
+android:exported="true"
+android:windowSoftInputMode="adjustResize"
+android:theme="@style/Theme.VoiceAssistant" />
+<service
+android:name=".service.VoiceAssistantService"
+android:enabled="true"
+android:exported="false"
+android:foregroundServiceType="microphone" />
+<service
+android:name=".service.ChatOverlayService"
+android:enabled="true"
+android:exported="false"
+android:foregroundServiceType="specialUse" />
+<service
+android:name=".service.AutomationAccessibilityService"
+android:enabled="true"
+android:exported="true"
+android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+<intent-filter>
+<action android:name="android.accessibilityservice.AccessibilityService" />
+</intent-filter>
+<meta-data
+android:name="android.accessibilityservice"
+android:resource="@xml/accessibility_service_config" />
+</service>
+<service
+android:name=".service.AssistantRecognitionService"
+android:enabled="true"
+android:exported="true"
+android:permission="android.permission.BIND_RECOGNITION_SERVICE">
+<intent-filter>
+<action android:name="android.speech.RecognitionService" />
+</intent-filter>
+<meta-data
+android:name="android.speech.recognition"
+android:resource="@xml/recognition_service" />
+</service>
+<provider
+android:name="rikka.shizuku.ShizukuProvider"
+android:authorities="${applicationId}.shizuku"
+android:enabled="true"
+android:exported="true"
+android:multiprocess="false"
+android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
+</application>
+</manifest>
