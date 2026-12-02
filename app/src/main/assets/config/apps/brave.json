@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "package": "com.brave.browser",
+  "match": {
+    "packages": ["com.brave.browser", "com.brave.browser_beta"],
+    "aliases": ["brave", "brave browser", "ब्रेव"]
+  },
+  "behavior": { "launch": "package", "supportsClone": false, "popupDismiss": ["No thanks", "Not now", "Dismiss"] },
+  "voice": { "vocabulary": ["brave", "tab", "private", "refresh"] },
+  "security": { "sendScreenToAI": "on_error_only", "confirm": [] },
+  "ai": { "allowSelectorHealing": true, "maxTreeNodes": 200 },
+  "actions": {
+    "search": {
+      "description": "Search in Brave",
+      "triggers": ["brave search {query}"],
+      "slots": ["query"],
+      "steps": [
+        { "step": 1, "name": "open_app", "action": "launch", "target": { "package": "com.brave.browser" } },
+        { "step": 2, "name": "focus_url", "action": "click", "target": { "idSuffix": "url_bar" } },
+        { "step": 3, "name": "type_query", "action": "type_text", "target": { "idSuffix": "url_bar" }, "value": "{query}" },
+        { "step": 4, "name": "submit", "action": "ime_enter" }
+      ]
+    },
+    "new_tab": {
+      "description": "New tab",
+      "triggers": ["brave new tab"],
+      "slots": [],
+      "steps": [
+        { "step": 1, "name": "menu", "action": "click", "target": { "idSuffix": "menu_button" } },
+        { "step": 2, "name": "new_tab", "action": "click", "target": { "text": "New tab" } }
+      ]
+    },
+    "private_tab": {
+      "description": "New private tab",
+      "triggers": ["brave private tab", "brave incognito"],
+      "slots": [],
+      "steps": [
+        { "step": 1, "name": "menu", "action": "click", "target": { "idSuffix": "menu_button" } },
+        { "step": 2, "name": "private", "action": "click", "target": { "textContains": "private" } }
+      ]
+    },
+    "close_tab": {
+      "description": "Close tab",
+      "triggers": ["brave close tab"],
+      "slots": [],
+      "steps": [{ "step": 1, "name": "close", "action": "click", "target": { "idSuffix": "close_button", "desc": "Close tab" } }]
+    }
+  },
+  "selectorCache": {},
+  "macros": []
+}

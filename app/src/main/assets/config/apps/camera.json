@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "package": "com.google.android.GoogleCamera",
+  "match": {
+    "packages": ["com.google.android.GoogleCamera", "com.android.camera", "com.android.camera2", "com.google.android.apps.photos", "com.google.android.apps.nbu.files"],
+    "aliases": ["camera", "photos", "gallery", "files", "कैमरा"]
+  },
+  "behavior": { "launch": "intent", "intentAction": "android.media.action.STILL_IMAGE_CAMERA", "supportsClone": false, "popupDismiss": ["Not now", "Skip"] },
+  "voice": { "vocabulary": ["camera", "selfie", "photo", "video", "gallery"] },
+  "security": { "sendScreenToAI": "never", "confirm": ["delete", "send"] },
+  "ai": { "allowSelectorHealing": false, "maxTreeNodes": 0 },
+  "actions": {
+    "take_photo": {
+      "description": "Open camera and take a photo",
+      "triggers": ["take photo", "photo kheencho"],
+      "slots": [],
+      "steps": [
+        { "step": 1, "name": "open_camera", "action": "launch_intent", "value": "android.media.action.STILL_IMAGE_CAMERA" },
+        { "step": 2, "name": "shutter", "action": "click", "target": { "idSuffix": "shutter_button", "desc": "Shutter" }, "wait_for": { "windowChanged": true } }
+      ]
+    },
+    "record_video": {
+      "description": "Open camera in video mode",
+      "triggers": ["record video", "video banao"],
+      "slots": [],
+      "steps": [
+        { "step": 1, "name": "open_camera", "action": "launch_intent", "value": "android.media.action.VIDEO_CAMERA" },
+        { "step": 2, "name": "shutter", "action": "click", "target": { "idSuffix": "shutter_button" } }
+      ]
+    },
+    "selfie": {
+      "description": "Switch to front camera and take a photo",
+      "triggers": ["take selfie", "selfie lo"],
+      "slots": [],
+      "steps": [
+        { "step": 1, "name": "open_camera", "action": "launch_intent", "value": "android.media.action.STILL_IMAGE_CAMERA" },
+        { "step": 2, "name": "flip", "action": "click", "target": { "descContains": "front" } },
+        { "step": 3, "name": "shutter", "action": "click", "target": { "idSuffix": "shutter_button" } }
+      ]
+    },
+    "latest_photo": {
+      "description": "Open the latest photo",
+      "triggers": ["latest photo", "last photo dikhao"],
+      "slots": [],
+      "steps": [
+        { "step": 1, "name": "open_photos", "action": "launch", "target": { "package": "com.google.android.apps.photos" } },
+        { "step": 2, "name": "first", "action": "click", "target": { "treePath": "RecyclerView/FrameLayout[0]" } }
+      ]
+    },
+    "search_photos": {
+      "description": "Search photos",
+      "triggers": ["search photos {query}"],
+      "slots": ["query"],
+      "steps": [
+        { "step": 1, "name": "open_photos", "action": "launch", "target": { "package": "com.google.android.apps.photos" } },
+        { "step": 2, "name": "search_tab", "action": "click", "target": { "desc": "Search" } },
+        { "step": 3, "name": "type_query", "action": "type_text", "target": { "classIndex": "android.widget.EditText[0]" }, "value": "{query}" },
+        { "step": 4, "name": "submit", "action": "ime_enter" }
+      ]
+    },
+    "delete_photo": {
+      "description": "Delete the open photo",
+      "triggers": ["delete photo", "photo delete karo"],
+      "slots": [],
+      "risk": "delete",
+      "steps": [
+        { "step": 1, "name": "confirm_delete", "action": "confirm", "prompt": "Delete this photo?" },
+        { "step": 2, "name": "delete", "action": "click", "target": { "desc": "Delete" } }
+      ]
+    }
+  },
+  "selectorCache": {},
+  "macros": []
+}
