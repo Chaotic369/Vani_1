@@ -1,17 +1,24 @@
 package com.example.voiceassistant.config
-import com.google.gson.JsonObject
-class ConfigMerger {
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.buildJsonObject
+object ConfigMerger {
+/ Deep-merges [overlay] onto [base]. Nested JsonObjects merge recursively; primitives and arrays overwrite. */
 fun merge(base: JsonObject, overlay: JsonObject?): JsonObject {
-val result = base.deepCopy()
-if (overlay == null) return result
-for ((key, value) in overlay.entrySet()) {
-val existing = result.get(key)
-if (existing != null && existing.isJsonObject && value.isJsonObject) {
-result.add(key, merge(existing.asJsonObject, value.asJsonObject))
+if (overlay == null || overlay.isEmpty()) return base
+return buildJsonObject {
+for ((k, v) in base) {
+val ov = overlay[k]
+if (ov == null) {
+put(k, v)
+} else if (v is JsonObject && ov is JsonObject) {
+put(k, merge(v, ov))
 } else {
-result.add(key, value.deepCopy())
+put(k, ov)
 }
 }
-return result
+for ((k, ov) in overlay) {
+if (k !in base) put(k, ov)
+}
+}
 }
 }

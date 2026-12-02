@@ -24,4 +24,6 @@ return historyDir.listFiles { f -> f.isFile && f.name.startsWith(clean) }
 ?.sortedByDescending { it.name }
 ?: emptyList()
 }
+fun latestSnapshotContent(relativePath: String): String? =
+listSnapshots(relativePath).firstOrNull()?.readText()
 }

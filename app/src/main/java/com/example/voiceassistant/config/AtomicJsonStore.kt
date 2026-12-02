@@ -33,5 +33,9 @@ target.readText(StandardCharsets.UTF_8)
 null
 }
 }
-fun exists(relativePath: String): Boolean = File(rootDir, relativePath).exists()
+fun listFiles(relativeDir: String): List<File> {
+val dir = File(rootDir, relativeDir)
+if (!dir.exists() || !dir.isDirectory) return emptyList()
+return dir.listFiles { f -> f.isFile && f.extension == "json" }?.toList().orEmpty()
+}
 }

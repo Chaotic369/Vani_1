@@ -5,6 +5,7 @@ import androidx.room.Room
 import androidx.room.RoomDatabase
 @Database(
 entities = [
+ChatThreadEntity::class,
 ChatMessageEntity::class,
 ActionLogEntity::class,
 AiLogEntity::class
@@ -19,6 +20,7 @@ abstract fun aiLogDao(): AiLogDao
 companion object {
 @Volatile
 private var INSTANCE: AppDatabase? = null
+fun get(context: Context): AppDatabase = getInstance(context)
 fun getInstance(context: Context): AppDatabase {
 return INSTANCE ?: synchronized(this) {
 INSTANCE ?: Room.databaseBuilder(

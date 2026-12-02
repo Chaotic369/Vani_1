@@ -1,38 +1,55 @@
-package com.example.voiceassistant.security
+   package com.example.voiceassistant.security
 import android.view.accessibility.AccessibilityNodeInfo
-class SafetyGuard {
-private val highRiskActions = setOf(
-"call", "call_emergency", "send", "send_message", "send_email",
-"pay", "send_funds", "transfer", "delete", "delete_file", "wipe_data"
-)
-private val blockedInputTokens = listOf(
-"password", "pin", "upi", "otp", "cvv", "passcode"
-)
-fun requiresConfirmation(actionName: String, targetLabel: String = ""): Boolean {
-val a = actionName.trim().lowercase()
-val t = targetLabel.trim().lowercase()
-if (highRiskActions.any { a == it || a.contains(it) }) return true
-if (t.contains("pay ") || t.contains("send money") || t.contains("delete")) return true
-return false
+import com.example.voiceassistant.config.AppConfig
+import com.example.voiceassistant.config.ConfigManager
+/ Enforces confirmation rules, hard payment/PIN barriers, and password/OTP autofill bans. */
+class SafetyGuard(private val configManager: ConfigManager) {
+fun requiresConfirmation(risk: String?, appCfg: AppConfig?): Boolean {
+if (risk.isNullOrBlank() || risk.equals("none", ignoreCase = true)) return false
+val r = risk.lowercase()
+val globalList = configManager.global.safety.requireConfirmation.map { it.lowercase() }
+val appList = appCfg?.security?.confirm.orEmpty().map { it.lowercase() }
+return r in globalList || r in appList
 }
-fun isActionAllowed(actionName: String, targetLabel: String = ""): Boolean {
-val t = targetLabel.trim().lowercase()
-if (blockedInputTokens.any { t.contains(it) }) return false
-return true
-}
-fun isTextInputAllowed(node: AccessibilityNodeInfo?, text: String): Boolean {
-if (node != null) {
-if (node.isPassword) return false
-val cls = node.className?.toString()?.lowercase().orEmpty()
-val id = node.viewIdResourceName?.lowercase().orEmpty()
-if (blockedInputTokens.any { cls.contains(it) || id.contains(it) }) {
-return false
+fun riskFromText(label: String): String? {
+val t = label.trim().lowercase()
+if (t.isEmpty()) return null
+return when {
+t.contains("pay ") || t == "pay" || t.contains("send money") || t.contains("transfer") -> "pay"
+t.contains("delete") || t.contains("remove") || t.contains("erase") -> "delete"
+t == "send" || t.startsWith("send ") -> "send"
+t.startsWith("call ") || t == "call" -> "call"
+else -> null
 }
 }
-val lowerText = text.lowercase()
-if (lowerText.startsWith("upi pin") || lowerText.startsWith("pin:")) {
-return false
+fun isSensitiveInput(node: AccessibilityNodeInfo?): Boolean {
+node ?: return false
+if (node.isPassword) return true
+val cls = node.className?.toString().orEmpty()
+val id = node.viewIdResourceName.orEmpty().lowercase()
+val hint = (node.hintText ?: node.contentDescription ?: "").toString().lowercase()
+val blockedClasses = configManager.global.safety.blockedInputClasses
+if (blockedClasses.any { cls.contains(it, ignoreCase = true) }) return true
+val neverFill = configManager.global.safety.neverAutofill
+return neverFill.any { tok -> id.contains(tok, ignoreCase = true) || hint.contains(tok, ignoreCase = true) }
 }
-return true
+fun isBlockedScreen(root: AccessibilityNodeInfo?, appCfg: AppConfig?): String? {
+root ?: return null
+val hints = appCfg?.security?.blockedScreenHints.orEmpty()
+if (hints.isEmpty()) return null
+val queue = ArrayDeque<AccessibilityNodeInfo>()
+queue.add(root)
+while (queue.isNotEmpty()) {
+val n = queue.removeFirst()
+val txt = (n.text ?: "").toString()
+val desc = (n.contentDescription ?: "").toString()
+for (h in hints) {
+if (txt.contains(h, ignoreCase = true) || desc.contains(h, ignoreCase = true)) {
+return "Blocked at sensitive screen ($h). Please complete this step yourself."
+}
+}
+for (i in 0 until n.childCount) n.getChild(i)?.let { queue.add(it) }
+}
+return null
 }
 }

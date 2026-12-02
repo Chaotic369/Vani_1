@@ -3,33 +3,31 @@ import android.accessibilityservice.AccessibilityService
 import android.graphics.Bitmap
 import android.os.Build
 import android.view.Display
-import com.example.voiceassistant.security.SensitiveScreenPolicy
+import com.example.voiceassistant.App
+import com.example.voiceassistant.service.AutomationAccessibilityService
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlin.coroutines.resume
-class ScreenCapture(
-private val serviceProvider: () -> AccessibilityService?,
-private val sensitiveScreenPolicy: SensitiveScreenPolicy
-) {
-suspend fun captureScreen(): Bitmap? {
-val service = serviceProvider() ?: return null
-if (sensitiveScreenPolicy.isScreenBlocked(service.rootInActiveWindow)) {
+/ Captures a screen bitmap via AccessibilityService (API 30+), respecting [com.example.voiceassistant.security.SensitiveScreenPolicy]. */
+class ScreenCapture(private val service: AutomationAccessibilityService) {
+suspend fun capture(): Bitmap? {
+val pkg = service.currentPackage
+if (App.instance.sensitiveScreenPolicy.isScreenBlocked(pkg, service.activeRoot())) {
 return null
 }
-if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
-return null
-}
+if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return null
 return suspendCancellableCoroutine { cont ->
 service.takeScreenshot(
 Display.DEFAULT_DISPLAY,
 service.mainExecutor,
 object : AccessibilityService.TakeScreenshotCallback {
-override fun onSuccess(screenshot: AccessibilityService.ScreenshotResult) {
-val hwBitmap = screenshot.hardwareBuffer?.let { buffer ->
-Bitmap.wrapHardwareBuffer(buffer, screenshot.colorSpace)
-}
-val copy = hwBitmap?.copy(Bitmap.Config.ARGB_8888, false)
-hwBitmap?.recycle()
-screenshot.hardwareBuffer?.close()
+override fun onSuccess(result: AccessibilityService.ScreenshotResult) {
+val copy = runCatching {
+val hw = Bitmap.wrapHardwareBuffer(result.hardwareBuffer, result.colorSpace)
+val bmp = hw?.copy(Bitmap.Config.ARGB_8888, false)
+hw?.recycle()
+result.hardwareBuffer.close()
+bmp
+}.getOrNull()
 if (cont.isActive) cont.resume(copy)
 }
 override fun onFailure(errorCode: Int) {
